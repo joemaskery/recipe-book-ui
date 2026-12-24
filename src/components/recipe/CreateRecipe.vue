@@ -32,7 +32,7 @@
                     <div>
                         <h4>Ingredients</h4>
                         <div v-for="(ingredient, index) in recipe.ingredients" :key="index" class="ingredient-row">
-                            <Select v-model="ingredient.ingredientRefId" filter :options="referenceIngredients"
+                            <Select v-model="ingredient.ingredientId" filter :options="referenceIngredients"
                                 option-label="name" option-value="id" placeholder="Name" class="name-input" />
 
                             <InputNumber v-model="ingredient.quantity" required placeholder="Quantity" :min="0"
@@ -100,7 +100,7 @@ const quantityTypes = ref([]);
 const errorMessages = ref([]);
 
 function addIngredient() {
-    recipe.value.ingredients.push({ ingredientRefId: null, quantity: null, quantityType: null });
+    recipe.value.ingredients.push({ ingredientId: null, quantity: null, quantityType: null });
 }
 
 function removeIngredient(index) {
@@ -169,10 +169,10 @@ onMounted(async () => {
             }
         });
 
-        const refIngredientsResponse = await response.json();
+        const ingredientsResponse = await response.json();
 
-        referenceIngredients.value = refIngredientsResponse.referenceIngredients;
-        quantityTypes.value = refIngredientsResponse.quantityTypes;
+        referenceIngredients.value = ingredientsResponse.ingredients;
+        quantityTypes.value = ingredientsResponse.quantityTypes;
 
     } catch (error) {
         console.error('Error fetching ingredients:', error);
